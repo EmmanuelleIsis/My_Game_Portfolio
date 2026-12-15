@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bwxqpo21ib0xl"]
+
+[ext_resource type="FontFile" uid="uid://dkdmin17xg86m" path="res://Assets/Fonts/Jupiteroid-Regular.ttf" id="1_auq61"]
+[ext_resource type="Script" uid="uid://cycer1d1ssx8j" path="res://Scripts/game_card.gd" id="1_lb26j"]
+[ext_resource type="FontFile" uid="uid://b5abun7xdcbmc" path="res://Assets/Fonts/Jupiteroid-Light.ttf" id="3_dq1ll"]
+
+[node name="GameCard" type="Control" unique_id=657675110]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_lb26j")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=545678853]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=498740488]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=253307206]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Thumbnail" type="TextureRect" parent="Panel/MarginContainer/HBoxContainer" unique_id=1383158014]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 126)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="InfoBox" type="VBoxContainer" parent="Panel/MarginContainer/HBoxContainer" unique_id=1831831526]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GameTitle" type="Label" parent="Panel/MarginContainer/HBoxContainer/InfoBox" unique_id=1980403395]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_auq61")
+theme_override_font_sizes/font_size = 24
+
+[node name="GameDescription" type="Label" parent="Panel/MarginContainer/HBoxContainer/InfoBox" unique_id=1045055191]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_dq1ll")
+autowrap_mode = 2
+
+[node name="PlayButton" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=254401685]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_auq61")
+text = "Play"

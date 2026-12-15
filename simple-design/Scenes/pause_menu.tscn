@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://i8hgrd2lxdgl"]
+
+[ext_resource type="FontFile" uid="uid://b5abun7xdcbmc" path="res://Assets/Fonts/Jupiteroid-Light.ttf" id="1_emv3i"]
+[ext_resource type="Script" uid="uid://ctyt831v4ns07" path="res://Scripts/pause_menu.gd" id="1_k0w1u"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1181828798]
+process_mode = 3
+layer = 100
+script = ExtResource("1_k0w1u")
+
+[node name="Overlay" type="Control" parent="." unique_id=1351569608]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Overlay" unique_id=183613581]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.003921569)
+
+[node name="CenterContainer" type="CenterContainer" parent="Overlay" unique_id=826095267]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Overlay/CenterContainer" unique_id=1146961739]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Overlay/CenterContainer" unique_id=916512051]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer" unique_id=909145016]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1334467682]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_emv3i")
+theme_override_font_sizes/font_size = 28
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1312348303]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 45)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_emv3i")
+theme_override_font_sizes/font_size = 24
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1921806879]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 45)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_emv3i")
+theme_override_font_sizes/font_size = 24
+text = "Restart"
+
+[node name="ExitButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1052681988]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 45)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_emv3i")
+theme_override_font_sizes/font_size = 24
+text = "Exit Game"

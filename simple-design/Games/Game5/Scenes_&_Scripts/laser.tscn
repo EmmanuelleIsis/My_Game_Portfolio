@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://dwyujugmuj1hn"]
+
+[ext_resource type="Texture2D" uid="uid://cnswkp4cy0hdl" path="res://Assets/player ship/shooting laser-sheet.png" id="1_8kk3e"]
+[ext_resource type="Script" uid="uid://dmk28asox6ugg" path="res://Scenes_&_Scripts/laser.gd" id="1_a57uc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulmp1"]
+atlas = ExtResource("1_8kk3e")
+region = Rect2(0, 0, 211, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3upe5"]
+atlas = ExtResource("1_8kk3e")
+region = Rect2(211, 0, 211, 92)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ey20c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulmp1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3upe5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k0jig"]
+radius = 10.99471
+height = 48.004196
+
+[node name="Laser" type="Area2D"]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_a57uc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.33175352, 0.33695656)
+sprite_frames = SubResource("SpriteFrames_ey20c")
+frame_progress = 0.2555541
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = -1.5697395
+shape = SubResource("CapsuleShape2D_k0jig")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

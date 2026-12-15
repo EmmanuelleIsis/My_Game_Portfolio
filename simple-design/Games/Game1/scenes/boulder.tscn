@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dwf3ws0nua25y"]
+
+[ext_resource type="Script" uid="uid://blagg5wqrktye" path="res://Games/Game1/scripts/boulder.gd" id="1_7lox5"]
+[ext_resource type="Material" uid="uid://14mpc7p6i8bo" path="res://Games/Game1/red_hazard_material.tres" id="1_475t6"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_e5r06"]
+radius = 0.9
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_s4514"]
+radius = 0.9
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_e5r06"]
+radius = 0.9
+
+[node name="Boulder" type="RigidBody3D" unique_id=445185899]
+collision_layer = 4
+collision_mask = 3
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_7lox5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2039081592]
+material_override = ExtResource("1_475t6")
+mesh = SubResource("SphereMesh_e5r06")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=142134620]
+shape = SubResource("SphereShape3D_s4514")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1109201736]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=459222925]
+shape = SubResource("SphereShape3D_e5r06")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_body_entered"]

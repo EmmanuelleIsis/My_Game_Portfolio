@@ -1,0 +1,101 @@
+[gd_scene load_steps=14 format=3 uid="uid://dtxee1dvg3a1a"]
+
+[ext_resource type="Script" uid="uid://dwaelwyhooi5e" path="res://Scenes_&_Scripts/bomb.gd" id="1_7dcet"]
+[ext_resource type="Texture2D" uid="uid://bm8kt123p0vyl" path="res://Assets/player ship/drop-bomb.png" id="2_oycrj"]
+[ext_resource type="Texture2D" uid="uid://05r2ltia384x" path="res://Assets/enemies/explosion-sheet.png" id="3_ko3tj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwfeg"]
+atlas = ExtResource("3_ko3tj")
+region = Rect2(0, 0, 400, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cme6u"]
+atlas = ExtResource("3_ko3tj")
+region = Rect2(400, 0, 400, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vws6s"]
+atlas = ExtResource("3_ko3tj")
+region = Rect2(800, 0, 400, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwkrp"]
+atlas = ExtResource("3_ko3tj")
+region = Rect2(1200, 0, 400, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5ixn"]
+atlas = ExtResource("3_ko3tj")
+region = Rect2(1600, 0, 400, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oai6f"]
+atlas = ExtResource("3_ko3tj")
+region = Rect2(2000, 0, 400, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_563cs"]
+atlas = ExtResource("3_ko3tj")
+region = Rect2(2400, 0, 400, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nppg3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwfeg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cme6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vws6s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwkrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c5ixn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oai6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_563cs")
+}],
+"loop": false,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7dcet"]
+radius = 6.0
+height = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7dcet"]
+radius = 9.0
+
+[node name="Bomb" type="RigidBody2D"]
+collision_layer = 64
+gravity_scale = 0.3
+script = ExtResource("1_7dcet")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5707964
+scale = Vector2(0.015, 0.016)
+texture = ExtResource("2_oycrj")
+
+[node name="Explosion" type="AnimatedSprite2D" parent="."]
+visible = false
+scale = Vector2(0.714, 0.5)
+sprite_frames = SubResource("SpriteFrames_nppg3")
+frame = 6
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_7dcet")
+
+[node name="ExplosionArea" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionArea"]
+shape = SubResource("CircleShape2D_7dcet")
+
+[node name="ExplosionTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
