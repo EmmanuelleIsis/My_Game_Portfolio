@@ -181,7 +181,9 @@ func _restart_level() -> void:
 
 func _exit_game() -> void:
 	get_tree().paused = false
-	get_tree().quit()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().change_scene_to_file("res://Scenes/portfolio_menu.tscn")
+
 
 
 func _add_physical_key(action_name: String, key: Key) -> void:
