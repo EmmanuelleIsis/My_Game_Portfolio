@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://bdl8iu6yg6mvf"]
+
+[ext_resource type="Script" uid="uid://pv7pqknmmnhp" path="res://Games/Game4/Scripts/main_game.gd" id="1_18r40"]
+[ext_resource type="Texture2D" uid="uid://cjv17lwy7opo0" path="res://Games/Game4/Assets/Square.png" id="1_l756w"]
+[ext_resource type="Texture2D" uid="uid://cydgk84fnylsv" path="res://Games/Game4/Assets/Round.png" id="2_pu3va"]
+[ext_resource type="PackedScene" uid="uid://2k7rhe04la66" path="res://Games/Game4/Scenes/peg.tscn" id="3_0e3vx"]
+[ext_resource type="Texture2D" uid="uid://cpn7uhrd8kfg4" path="res://Games/Game4/Assets/Triangle.png" id="4_mgc0q"]
+[ext_resource type="Script" uid="uid://dl2pudl2jq367" path="res://Games/Game4/Scripts/animatable_body_2d.gd" id="6_6y7pd"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6y7pd"]
+friction = 0.2
+bounce = 0.3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6y7pd"]
+size = Vector2(13.016184, 127.68242)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_18r40"]
+friction = 0.2
+bounce = 0.3
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_18r40"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tpqse"]
+size = Vector2(11.815277, 128.96243)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_73nn6"]
+friction = 0.1
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_73nn6"]
+radius = 9.089966
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_r0mdn"]
+friction = 0.1
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r0mdn"]
+radius = 8.75338
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_73nn6"]
+size = Vector2(138, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r0mdn"]
+size = Vector2(146, 57)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xqxu"]
+size = Vector2(160, 56)
+
+[node name="MainGame" type="Node2D" unique_id=1621773569]
+script = ExtResource("1_18r40")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=669428325]
+self_modulate = Color(0.8084483, 0.45659935, 0, 1)
+position = Vector2(390, 398)
+scale = Vector2(6.601627, 6.2343745)
+texture = ExtResource("1_l756w")
+
+[node name="HardWall1" type="StaticBody2D" parent="Background" unique_id=142873513]
+scale = Vector2(0.99999994, 0.9999998)
+physics_material_override = SubResource("PhysicsMaterial_6y7pd")
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/HardWall1" unique_id=15510711]
+self_modulate = Color(0.8901961, 0.050980393, 0.039215688, 1)
+position = Vector2(-55.21243, 0.32081223)
+scale = Vector2(0.10465966, 0.99662364)
+texture = ExtResource("1_l756w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/HardWall1" unique_id=2029231792]
+position = Vector2(-55.586914, 0.15880966)
+scale = Vector2(1, 0.9999999)
+shape = SubResource("RectangleShape2D_6y7pd")
+
+[node name="HardWall2" type="StaticBody2D" parent="Background" unique_id=403400177]
+scale = Vector2(0.9999999, 0.9999999)
+physics_material_override = SubResource("PhysicsMaterial_18r40")
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/HardWall2" unique_id=1819540531]
+self_modulate = Color(0.8901961, 0.050980393, 0.039215688, 1)
+position = Vector2(55.882004, 0.21274719)
+scale = Vector2(0.0933796, 1.0008183)
+texture = SubResource("CompressedTexture2D_18r40")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/HardWall2" unique_id=1943721745]
+position = Vector2(56.198273, 0.48119736)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_tpqse")
+
+[node name="RoundBouncer1" type="StaticBody2D" parent="Background" unique_id=403199847]
+scale = Vector2(0.9999999, 0.9999999)
+physics_material_override = SubResource("PhysicsMaterial_73nn6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/RoundBouncer1" unique_id=169288288]
+position = Vector2(-18.56263, 63.95991)
+scale = Vector2(0.17791416, 0.15977444)
+texture = ExtResource("2_pu3va")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/RoundBouncer1" unique_id=1355722735]
+position = Vector2(-18.48717, 63.95991)
+shape = SubResource("CircleShape2D_73nn6")
+
+[node name="RoundBouncer2" type="StaticBody2D" parent="Background" unique_id=825813462]
+scale = Vector2(0.9999999, 0.9999999)
+physics_material_override = SubResource("PhysicsMaterial_r0mdn")
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/RoundBouncer2" unique_id=1482672632]
+position = Vector2(18.714674, 63.959908)
+scale = Vector2(0.16809823, 0.15852126)
+texture = ExtResource("2_pu3va")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/RoundBouncer2" unique_id=589565741]
+position = Vector2(18.790136, 63.959908)
+shape = SubResource("CircleShape2D_r0mdn")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=797432781]
+offset_left = 328.0
+offset_top = 11.0
+offset_right = 389.0
+offset_bottom = 34.0
+scale = Vector2(1.5, 1.5)
+text = "Score: 0"
+
+[node name="Peg" parent="." unique_id=796243032 instance=ExtResource("3_0e3vx")]
+
+[node name="DisturbingPlatform" type="AnimatableBody2D" parent="." unique_id=194459069]
+script = ExtResource("6_6y7pd")
+
+[node name="Sprite2D" type="Sprite2D" parent="DisturbingPlatform" unique_id=490041533]
+self_modulate = Color(0.2, 0.8235294, 1, 1)
+position = Vector2(380, 627)
+scale = Vector2(0.6700002, 0.29999986)
+texture = ExtResource("4_mgc0q")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="DisturbingPlatform" unique_id=948513910]
+position = Vector2(-10.999999, -84)
+scale = Vector2(1.0075355, 1.0330883)
+polygon = PackedVector2Array(388.2947, 666.99854, 319.8108, 712.4932, 459.75623, 712.4932)
+
+[node name="GreenZone" type="Area2D" parent="." unique_id=1263724968]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GreenZone" unique_id=507927662]
+position = Vector2(394, 808.2103)
+shape = SubResource("RectangleShape2D_73nn6")
+
+[node name="ColorRect" type="ColorRect" parent="GreenZone" unique_id=1987142513]
+offset_left = 327.0
+offset_top = 777.7103
+offset_right = 460.0
+offset_bottom = 837.7103
+color = Color(0, 1, 0, 1)
+
+[node name="OrangeZone1" type="Area2D" parent="." unique_id=670458727]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OrangeZone1" unique_id=1948177575]
+position = Vector2(138, 801.7103)
+shape = SubResource("RectangleShape2D_r0mdn")
+
+[node name="ColorRect" type="ColorRect" parent="OrangeZone1" unique_id=1931794449]
+offset_left = 69.0
+offset_top = 776.7103
+offset_right = 210.0
+offset_bottom = 828.7103
+color = Color(1, 0.64705884, 0, 1)
+
+[node name="OrangeZone2" type="Area2D" parent="." unique_id=1947884968]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OrangeZone2" unique_id=737462650]
+position = Vector2(647, 801.7103)
+shape = SubResource("RectangleShape2D_0xqxu")
+
+[node name="ColorRect" type="ColorRect" parent="OrangeZone2" unique_id=940307311]
+offset_left = 568.0
+offset_top = 778.7103
+offset_right = 723.0
+offset_bottom = 831.7103
+color = Color(1, 0.64705884, 0, 1)
+
+[connection signal="body_entered" from="GreenZone" to="." method="_on_green_zone_body_entered"]
+[connection signal="body_entered" from="OrangeZone1" to="." method="_on_orange_zone_1_body_entered"]
+[connection signal="body_entered" from="OrangeZone2" to="." method="_on_orange_zone_2_body_entered"]

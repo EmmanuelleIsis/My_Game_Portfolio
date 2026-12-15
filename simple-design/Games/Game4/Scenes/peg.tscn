@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://2k7rhe04la66"]
+
+[ext_resource type="Texture2D" uid="uid://cydgk84fnylsv" path="res://Assets/Round.png" id="1_e5a35"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_y34qd"]
+friction = 0.2
+bounce = 0.8
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cavuh"]
+radius = 11.053391
+
+[node name="Peg" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+scale = Vector2(0.65, 0.65)
+physics_material_override = SubResource("PhysicsMaterial_y34qd")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+self_modulate = Color(0.057495408, 0.13387465, 0.023751287, 1)
+position = Vector2(-32.500004, -5.9999995)
+scale = Vector2(0.15, 0.158)
+texture = ExtResource("1_e5a35")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-34, -6)
+shape = SubResource("CircleShape2D_cavuh")

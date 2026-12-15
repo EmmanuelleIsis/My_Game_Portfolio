@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://b4hhjxiip4l18"]
+
+[ext_resource type="Script" uid="uid://d386i8i0c482h" path="res://Scenes_&_Scripts/tank.gd" id="1_wily0"]
+[ext_resource type="Texture2D" uid="uid://itmo6ur3fj3m" path="res://Assets/enemies/tank.png" id="2_hb0hk"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pabb6"]
+radius = 31.0
+height = 124.0
+
+[node name="Tank" type="CharacterBody2D" groups=["Enemies"]]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_wily0")
+
+[node name="Tank" type="Sprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_hb0hk")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_pabb6")

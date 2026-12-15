@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://d1588s1rht5is"]
+
+[ext_resource type="Script" uid="uid://dd020336f3wxj" path="res://Games/Game3/Scenes/level_three.gd" id="1_300rn"]
+[ext_resource type="PackedScene" uid="uid://pfmt2qdgm8dl" path="res://Games/Game3/Scenes/floor_3.tscn" id="1_gwi7b"]
+[ext_resource type="PackedScene" uid="uid://ctkvujdfecatk" path="res://Games/Game3/Scenes/player.tscn" id="2_rm1v0"]
+[ext_resource type="PackedScene" uid="uid://bgsm04wa6hvra" path="res://Games/Game3/Scenes/ghost_lily.tscn" id="3_rm1v0"]
+[ext_resource type="PackedScene" uid="uid://chk371paiqxd2" path="res://Games/Game3/Scenes/ghost_dialogue.tscn" id="5_h1s7m"]
+[ext_resource type="PackedScene" uid="uid://bp7724kyc27wi" path="res://Games/Game3/Assets/Level_one/door/scene.gltf" id="6_h1s7m"]
+[ext_resource type="AudioStream" uid="uid://bjtjatvuotw3e" path="res://Games/Game3/Assets/Horror SFX Volume 1 - Drones 1 OGG/Horror Pack 1/Drones/horror_01_drone_05.ogg" id="7_audio"]
+[ext_resource type="PackedScene" uid="uid://dmdy8355q7da5" path="res://Games/Game3/Scenes/hunter.tscn" id="8_nljgw"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_5ljh1"]
+vertices = PackedVector3Array(-4.5, 5.4461746, -14.974358, -4.5, 5.1961746, -9.974358, -4, 5.4461746, -15.224358, -8.5, 5.4461746, -15.474358, 9.75, 5.4461746, -14.974358, 9.75, 5.4461746, -15.474358, -9.5, 5.4461746, -15.224358, -9.5, 5.4461746, -10.474358, -9.25, 5.4461746, -14.724358, -8.75, 5.4461746, -14.974358, -1.5, 0.44617438, -14.224358, -3.25, 0.44617438, -14.224358, -3, 0.44617438, -4.7243576, -1.5, 0.44617438, -3.7243576, -5, 0.44617438, -4.4743576, -5, 0.44617438, -0.9743576, 9, 0.44617438, -1.2243576, 9, 0.44617438, -3.4743576, -5.5, 0.44617438, -14.224358, -8.25, 0.44617438, -14.224358, -8, 0.44617438, -1.2243576, -0.5, 3.1961744, -4.4743576, 9, 3.1961744, -4.4743576, 8.75, 3.1961744, -14.224358, -0.5, 3.1961744, -14.224358, 5, 0.44617438, -9.474358, 4.75, 0.44617438, -8.224358, 5.75, 0.44617438, -7.4743576, 9, 0.44617438, -7.4743576, 9, 0.44617438, -7.9743576, 8.75, 0.44617438, -11.724358, 5.75, 0.44617438, -11.724358, -0.25, 0.44617438, -9.224358, 2.5, 0.44617438, -9.224358, 3.25, 0.44617438, -10.474358, 4.25, 0.44617438, -10.474358, 5.5, 0.44617438, -14.224358, -0.25, 0.44617438, -14.224358, 6.75, 0.44617438, -14.224358, 6.75, 0.44617438, -12.974358, 8.75, 0.44617438, -12.974358, 8.75, 0.44617438, -14.224358, -8.75, 5.4461746, 5.0256424, 5.5, 5.4461746, 5.0256424, -9, 5.4461746, 4.5256424, -9.25, 5.4461746, 8.275642, -9.25, 5.4461746, -10.224358, 2.75, 0.44617438, -8.224358, 5.5, 0.44617438, -4.7243576, -0.25, 0.44617438, -4.7243576, 10, 5.4461746, 9.025642, 0, 5.4461746, 9.275642, 9.75, 5.4461746, 9.525642, 10, 5.4461746, -0.4743576, 6, 5.4461746, -0.2243576, 10, 5.4461746, 0.2756424, 10.25, 5.4461746, 10.275642, 10.25, 5.4461746, -8.224358, 6.75, 0.44617438, -6.2243576, 6.75, 0.44617438, -4.7243576, 9, 0.44617438, -4.7243576, 9, 0.44617438, -6.2243576, -5, 0.44617438, 1.2756424, -8, 0.44617438, 3.7756424, 4.25, 0.44617438, 3.7756424, 4.25, 0.44617438, 1.2756424, 6.25, 0.44617438, 6.0256424, 4.5, 0.44617438, 6.0256424, 5, 0.44617438, 8.275642, 9, 0.44617438, 8.275642, 6.5, 0.44617438, 4.0256424, 9, 0.44617438, 1.0256424, -4.75, 0.44617438, 13.775642, -4.75, 0.44617438, 10.775642, -5.25, 0.44617438, 10.525642, -7.75, 0.44617438, 14.025642, -5, 0.44617438, 8.525642, -8, 0.44617438, 6.0256424, -9, 5.4461746, 8.525642, -9, 5.4461746, 15.025642, -8.5, 5.4461746, 15.025642, 9.25, 0.44617438, 13.775642, 9.25, 0.44617438, 10.775642, -7, 5.4461746, 14.775642, 10.25, 5.4461746, 15.025642, 10.25, 5.4461746, 14.525642)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(2, 0, 3), PackedInt32Array(4, 2, 5), PackedInt32Array(5, 2, 3), PackedInt32Array(8, 7, 6), PackedInt32Array(9, 8, 6), PackedInt32Array(11, 10, 12), PackedInt32Array(12, 10, 13), PackedInt32Array(12, 13, 14), PackedInt32Array(14, 13, 15), PackedInt32Array(17, 16, 13), PackedInt32Array(13, 16, 15), PackedInt32Array(15, 20, 14), PackedInt32Array(14, 20, 18), PackedInt32Array(18, 20, 19), PackedInt32Array(24, 23, 21), PackedInt32Array(21, 23, 22), PackedInt32Array(27, 26, 25), PackedInt32Array(28, 27, 29), PackedInt32Array(29, 27, 25), PackedInt32Array(29, 25, 31), PackedInt32Array(29, 31, 30), PackedInt32Array(34, 33, 32), PackedInt32Array(35, 31, 25), PackedInt32Array(31, 35, 34), PackedInt32Array(31, 34, 36), PackedInt32Array(36, 34, 37), PackedInt32Array(37, 34, 32), PackedInt32Array(41, 40, 38), PackedInt32Array(38, 40, 39), PackedInt32Array(44, 43, 42), PackedInt32Array(42, 45, 44), PackedInt32Array(46, 44, 45), PackedInt32Array(26, 27, 47), PackedInt32Array(47, 27, 48), PackedInt32Array(32, 33, 47), PackedInt32Array(32, 47, 49), PackedInt32Array(49, 47, 48), PackedInt32Array(52, 51, 50), PackedInt32Array(55, 54, 53), PackedInt32Array(56, 52, 50), PackedInt32Array(55, 53, 57), PackedInt32Array(50, 55, 56), PackedInt32Array(56, 55, 57), PackedInt32Array(61, 60, 58), PackedInt32Array(58, 60, 59), PackedInt32Array(15, 62, 20), PackedInt32Array(20, 62, 63), PackedInt32Array(65, 64, 62), PackedInt32Array(62, 64, 63), PackedInt32Array(67, 66, 68), PackedInt32Array(68, 66, 69), PackedInt32Array(64, 65, 70), PackedInt32Array(70, 65, 71), PackedInt32Array(66, 70, 69), PackedInt32Array(69, 70, 71), PackedInt32Array(73, 72, 74), PackedInt32Array(74, 72, 75), PackedInt32Array(68, 76, 67), PackedInt32Array(67, 76, 77), PackedInt32Array(76, 74, 77), PackedInt32Array(77, 74, 75), PackedInt32Array(80, 79, 78), PackedInt32Array(82, 81, 73), PackedInt32Array(73, 81, 72), PackedInt32Array(85, 84, 83)]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nljgw"]
+size = Vector3(2.5, 2.2, 2.5)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qfl2u"]
+size = Vector2(20, 16)
+
+[node name="level_three" type="Node3D" unique_id=837423816 node_paths=PackedStringArray("player", "lily", "dialogue", "door")]
+script = ExtResource("1_300rn")
+player = NodePath("Player")
+lily = NodePath("Ghost_Lily")
+dialogue = NodePath("GhostDialogue")
+door = NodePath("Sketchfab_Scene")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=2132973606]
+stream = ExtResource("7_audio")
+volume_db = -8.0
+autoplay = true
+parameters/looping = true
+
+[node name="Floor_1" parent="." unique_id=2990764 instance=ExtResource("1_gwi7b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017355919, 0, -0.003106594)
+navigation_mesh = SubResource("NavigationMesh_5ljh1")
+
+[node name="SafeZones" type="Node3D" parent="Floor_1" unique_id=1444535574]
+
+[node name="SafeZoneA" type="Area3D" parent="Floor_1/SafeZones" unique_id=160985653 groups=["safe_zones"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3000002, 0, -13.4)
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_1/SafeZones/SafeZoneA" unique_id=1700267881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("BoxShape3D_nljgw")
+
+[node name="SafeZoneFloor" type="MeshInstance3D" parent="Floor_1/SafeZones/SafeZoneA" unique_id=2063407694]
+transform = Transform3D(0.11, 0, 0, 0, 1, 0, 0, 0, 0.14, 0, 0.02, 0)
+mesh = SubResource("PlaneMesh_qfl2u")
+
+[node name="SafeZoneB" type="Area3D" parent="Floor_1/SafeZones" unique_id=1684432436 groups=["safe_zones"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, 0, 6.6)
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_1/SafeZones/SafeZoneB" unique_id=377213320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("BoxShape3D_nljgw")
+
+[node name="SafeZoneFloor" type="MeshInstance3D" parent="Floor_1/SafeZones/SafeZoneB" unique_id=270761837]
+transform = Transform3D(0.11, 0, 0, 0, 1, 0, 0, 0, 0.14, 0, 0.02, 0)
+mesh = SubResource("PlaneMesh_qfl2u")
+
+[node name="SafeZoneC" type="Area3D" parent="Floor_1/SafeZones" unique_id=1475856310 groups=["safe_zones"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.6)
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_1/SafeZones/SafeZoneC" unique_id=1527058875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("BoxShape3D_nljgw")
+
+[node name="SafeZoneFloor" type="MeshInstance3D" parent="Floor_1/SafeZones/SafeZoneC" unique_id=1489221386]
+transform = Transform3D(0.11, 0, 0, 0, 1, 0, 0, 0, 0.14, 0, 0.02, 0)
+mesh = SubResource("PlaneMesh_qfl2u")
+
+[node name="Waypoints2" type="Node3D" parent="Floor_1" unique_id=1751016183]
+
+[node name="Waypoint1" type="Marker3D" parent="Floor_1/Waypoints2" unique_id=1132909737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, -5)
+
+[node name="Waypoint2" type="Marker3D" parent="Floor_1/Waypoints2" unique_id=913595474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, -2.1889386)
+
+[node name="Waypoint3" type="Marker3D" parent="Floor_1/Waypoints2" unique_id=1571259983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, 6.5)
+
+[node name="Waypoint4" type="Marker3D" parent="Floor_1/Waypoints2" unique_id=451152007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6088886, 1, 13.609264)
+
+[node name="Player" parent="." unique_id=810453740 instance=ExtResource("2_rm1v0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8525834, 0.000500679, -6.682734)
+
+[node name="Ghost_Lily" parent="." unique_id=1907053835 instance=ExtResource("3_rm1v0")]
+transform = Transform3D(0.009999993, 0, 1.1327228e-05, 0, 0.01, 0, -1.1327228e-05, 0, 0.009999993, 5.216584, 0.85604405, -10.83975)
+
+[node name="GhostDialogue" parent="." unique_id=350621711 instance=ExtResource("5_h1s7m")]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1370934037 instance=ExtResource("6_h1s7m")]
+transform = Transform3D(0.011, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 2.2526178, 2.3593261, -14.631146)
+
+[node name="Hunter" parent="." unique_id=1801164652 instance=ExtResource("8_nljgw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0313759, 2)

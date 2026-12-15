@@ -1,5 +1,16 @@
 [gd_scene format=3 uid="uid://dobwy3eujug1t"]
 
+[ext_resource type="Texture2D" uid="uid://snpexxuh2jbw" path="res://Assets/Background/game_background_2.png" id="1_xgrt3"]
+[ext_resource type="FontFile" uid="uid://dvp1lctv3pes7" path="res://Assets/Fonts/Jupiteroid-BoldItalic.ttf" id="2_px653"]
+[ext_resource type="FontFile" uid="uid://dkdmin17xg86m" path="res://Assets/Fonts/Jupiteroid-Regular.ttf" id="3_ntxr2"]
+[ext_resource type="PackedScene" uid="uid://bwxqpo21ib0xl" path="res://Scenes/game_card.tscn" id="4_px653"]
+[ext_resource type="Texture2D" uid="uid://c77q8i487a1b2" path="res://Assets/Images/Screenshot 2026-12-15 040603.png" id="5_gn1sf"]
+[ext_resource type="AudioStream" uid="uid://byi8qf23n8scy" path="res://Assets/Audio/mixkit-driving-ambition-32.mp3" id="5_ntxr2"]
+[ext_resource type="Texture2D" uid="uid://cif6veccsll8e" path="res://Assets/Images/Screenshot 2026-12-15 053928.png" id="6_cyksv"]
+[ext_resource type="Texture2D" uid="uid://dxji7dtjdw23b" path="res://Assets/Images/Screenshot 2026-12-15 060549.png" id="7_kamkn"]
+[ext_resource type="Texture2D" uid="uid://bdaeka7p7pab1" path="res://Assets/Images/Screenshot 2026-12-15 101733.png" id="8_oi8ut"]
+[ext_resource type="Texture2D" uid="uid://cyns6ypw1826" path="res://Assets/Images/Screenshot 2026-12-15 111142.png" id="9_bbykp"]
+
 [node name="PortfolioMenu" type="Control" unique_id=2036928311]
 layout_mode = 3
 anchors_preset = 15
@@ -15,8 +26,96 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("1_xgrt3")
+expand_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="Background" unique_id=243788335]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainLayout" type="VBoxContainer" parent="Background/MarginContainer" unique_id=1162639475]
+layout_mode = 2
+
+[node name="HeaderSection" type="VBoxContainer" parent="Background/MarginContainer/MainLayout" unique_id=1236961908]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 41
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Background/MarginContainer/MainLayout/HeaderSection" unique_id=939675827]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15294118, 0.18039216, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_px653")
+theme_override_font_sizes/font_size = 60
+text = "My Game Portfolio"
+
+[node name="AuthorLabel" type="Label" parent="Background/MarginContainer/MainLayout/HeaderSection" unique_id=1286175277]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15294118, 0.18039216, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_ntxr2")
+theme_override_font_sizes/font_size = 30
+text = "MADE BY EMMANUELLE ISIS M. M."
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Background/MarginContainer/MainLayout" unique_id=1589852183]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GridContainer" type="GridContainer" parent="Background/MarginContainer/MainLayout/ScrollContainer" unique_id=363157367]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 16
+
+[node name="GameCard" parent="Background/MarginContainer/MainLayout/ScrollContainer/GridContainer" unique_id=657675110 instance=ExtResource("4_px653")]
+layout_mode = 2
+title = "Obstacle Course"
+description = "Survive three escalating obstacle stages without falling off the course.
+Controls: WASD to Move | Space to Jump | ESC to Pause"
+thumbnail_texture = ExtResource("5_gn1sf")
+game_scene_path = "uid://damhlyvxfwkms"
+
+[node name="GameCard2" parent="Background/MarginContainer/MainLayout/ScrollContainer/GridContainer" unique_id=752512180 instance=ExtResource("4_px653")]
+layout_mode = 2
+title = "My 3D-World"
+description = "Explore a cozy 3D cabin nestled in an autumn forest under a harvest-moon night sky, complete with falling leaves and rippling shoreline water.
+Controls: Mouse to Look | ESC to Pause"
+thumbnail_texture = ExtResource("6_cyksv")
+game_scene_path = "uid://4h5mtutldj8f"
+
+[node name="GameCard3" parent="Background/MarginContainer/MainLayout/ScrollContainer/GridContainer" unique_id=194378429 instance=ExtResource("4_px653")]
+layout_mode = 2
+title = "HIDE AND GET OUT"
+description = "Resolve the enigmas, flee the hunter, and escape from his house before you get caught.
+Controls: WASD to Move | E to Interact | ESC to Pause
+Made With Elisha Lukibi"
+thumbnail_texture = ExtResource("7_kamkn")
+game_scene_path = "uid://bf1jccpjhoh2i"
+
+[node name="GameCard4" parent="Background/MarginContainer/MainLayout/ScrollContainer/GridContainer" unique_id=2007502292 instance=ExtResource("4_px653")]
+layout_mode = 2
+title = "Plinko Board"
+description = "Test your luck and timing on a physics-based Plinko board—aim your drops to hit the highest score buckets!
+Controls: Mouse Click / Space to Drop Ball | ESC to Pause"
+thumbnail_texture = ExtResource("8_oi8ut")
+game_scene_path = "uid://bdl8iu6yg6mvf"
+
+[node name="GameCard5" parent="Background/MarginContainer/MainLayout/ScrollContainer/GridContainer" unique_id=1908704186 instance=ExtResource("4_px653")]
+layout_mode = 2
+title = "Desert Assault"
+description = "Battle across a scrolling desert warzone, dodge enemy fire, and blast through waves of hostile targets.
+Controls: A to shoot and B to Bomb | Arrows to Move | Space | ESC to Pause"
+thumbnail_texture = ExtResource("9_bbykp")
+game_scene_path = "uid://blsnyni2vt6dr"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1367091655]
+stream = ExtResource("5_ntxr2")
+autoplay = true
